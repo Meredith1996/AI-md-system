@@ -1,0 +1,1 @@
+# 有這個檔，GitHub Pages 就不跑 Jekyll。少了它，templates/SKILL.md 會被轉成 .html，原本的連結變成 404。

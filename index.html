@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一個人和 AI 一起做專案</title>
+<meta name="description" content="AI 產出，你設閘門：怎麼分工、怎麼確定它沒做錯。附可以直接複製的範本與提示詞。">
+<link rel="icon" href="data:,">
+<!-- 單一檔案，不需要建置，不載入任何外部資源。圖的內容改了要一起改 README.md。 -->
+<style>
+  :root{
+    color-scheme:light dark;
+    --paper:#EDEFF0;--card:#F9FAFA;--ink:#14191C;--ink2:#4C5A62;--rule:#CDD5D9;
+    --accent:#17505F;--you:#FBE7BD;--you-line:#A86A10;
+    --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --paper:#0F1519;--card:#18222A;--ink:#E7EEF1;--ink2:#A6B5BD;--rule:#2C3A42;
+    --accent:#7FC0D3;--you:#43330F;--you-line:#DCA954;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans)}
+  main{max-width:1040px;margin:0 auto;padding:56px 24px 72px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+  h2{font-size:22px;line-height:1.4;margin:56px 0 6px}
+  p{margin:0 0 12px}
+  a{color:var(--accent)}
+  .lede{font-size:18px;color:var(--ink2);max-width:42em}
+  .sub{color:var(--ink2)}
+  .phase{display:grid;grid-template-columns:7em 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
+  .phase h3{margin:10px 0 0;font-size:16px;text-wrap:balance}
+  .steps{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+  .steps li{position:relative;flex:1;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:10px 14px}
+  .steps li+li::before{content:"→";position:absolute;left:-26px;top:50%;transform:translateY(-50%);color:var(--ink2)}
+  .steps .you{background:var(--you);border-color:var(--you-line)}
+  .steps b{display:block}
+  .steps span{color:var(--ink2);font-size:14.5px;line-height:1.6;display:block}
+  .steps .you span{color:var(--ink)}
+  .key{display:inline-block;width:14px;height:14px;background:var(--you);border:1px solid var(--you-line);border-radius:3px;vertical-align:-2px;margin-right:4px}
+  .files{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .files li{display:grid;grid-template-columns:13em 1fr;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  footer{margin-top:48px;color:var(--ink2);font-size:14.5px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:720px){
+    main{padding:36px 16px 56px}
+    .phase{grid-template-columns:1fr;gap:10px}
+    .phase h3{margin:0}
+    .steps{flex-direction:column;gap:28px}
+    .steps li+li::before{content:"↓";left:50%;top:-27px;transform:translateX(-50%)}
+    .files li{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>一個人和 AI 一起做專案</h1>
+  <p class="lede">AI 產出，你設閘門。你決定要什麼、什麼叫「做完」；每個踩過的坑，都變成一個會自動擋下來的檢查。</p>
+
+  <h2>一張圖</h2>
+  <p class="sub"><i class="key"></i>是你。提出問題、決定要做什麼、決定能不能上線，AI 不替你決定。</p>
+
+  <section class="phase">
+    <h3>想清楚</h3>
+    <ol class="steps">
+      <li class="you"><b>① 你提出</b><span>貼問題截圖，或說想要什麼</span></li>
+      <li><b>② 統籌 AI 討論</b><span>整理清單，先給做法</span></li>
+      <li class="you"><b>③ 你定案</b><span>先看做法，再看程式</span></li>
+    </ol>
+  </section>
+  <section class="phase">
+    <h3>做出來</h3>
+    <ol class="steps">
+      <li><b>④ 派工</b><span>動手的 AI 分頭做，同時最多三個</span></li>
+      <li><b>⑤ 統籌 AI 驗收</b><span>截圖逐字對照你的原話，不符退回 ④</span></li>
+      <li><b>⑥ commit</b><span>自動檢查全過才能存</span></li>
+    </ol>
+  </section>
+  <section class="phase">
+    <h3>找漏網的，再上線</h3>
+    <ol class="steps">
+      <li><b>⑦ 交叉測試</b><span>AI 扮不同使用者，有新問題回 ②</span></li>
+      <li class="you"><b>⑧ 你說上線</b><span>只說 commit 不算</span></li>
+      <li><b>⑨ 上線閘門</b><span>完整檢查全過才換</span></li>
+      <li><b>⑩ 實測</b><span>正式環境與真機各走一遍</span></li>
+    </ol>
+  </section>
+
+  <h2>想看哪一段</h2>
+  <ul class="files">
+    <li><a href="README.md">README</a><span>入口，以及這套方法做不到的事</span></li>
+    <li><a href="01-overview.md">01 全貌</a><span>三層記憶、四層防線，為什麼要分</span></li>
+    <li><a href="02-rules-file.md">02 規則檔</a><span>放什麼、不放什麼、怎麼瘦身</span></li>
+    <li><a href="03-memory.md">03 記憶</a><span>換一個對話還要記得的事</span></li>
+    <li><a href="04-task-files.md">04 任務檔</a><span>進度、日誌、證據各放哪</span></li>
+    <li><a href="05-guards.md">05 防線</a><span>攔截、檢查、演練，「通過」可不可信</span></li>
+    <li><a href="06-daily-loop.md">06 每天怎麼跑</a><span>上面那張圖的每一步</span></li>
+    <li><a href="07-adopt.md">07 怎麼開始</a><span>第一天只要 30 分鐘</span></li>
+    <li><a href="templates/README.md">範本</a><span>規則檔、任務檔，和五支能直接執行的程式</span></li>
+    <li><a href="prompts/README.md">提示詞</a><span>先要計畫、派工單、驗收、事故轉檢查</span></li>
+    <li><a href="bat/README.md">Windows 啟動檔</a><span>一個範本，改檔名就能用</span></li>
+  </ul>
+
+  <footer>隨意取用、修改、商用，不需要署名（<a href="LICENSE">CC0</a>）。</footer>
+</main>
+</body>
+</html>
